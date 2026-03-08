@@ -1,0 +1,193 @@
+---
+title: "Taller 01 – Geomática General (Maestría en Geomática)"
+subtitle: "Servicios Web Geográficos"
+author: "Andres Jose Urquijo Parra"
+format:
+  html:
+    toc: true
+    number-sections: true
+    theme: cosmo
+    css: styles.css
+
+  pdf:
+    documentclass: article
+    toc: true
+    number-sections: true
+editor: visual
+
+---
+
+# Servicios Web Geográficos
+
+Los servicios web geográficos o geoservicios son herramientas que permiten permiten visualizar, compartir, consultar y analizar datos espaciales y mapas interactivos en tiempo real, integrando tecnologías geoespaciales con la web, entre los principales servicios se encuentran los siguientes:
+
+## WMS (Web Map Service):
+
+Transmite mapas renderizados como imágenes. No permite editar ni realizar cálculos sobre los valores originales.
+
+## WFS (Web Feature Service):
+
+Entrega entidades vectoriales con geometría y atributos. Permite análisis espacial y cambio de simbología local.
+
+## WCS (Web Coverage Service):
+
+Entrega coberturas raster con valores científicos originales. Indispensable para análisis con MDE.
+
+## WMTS (Web Map Tile Service):
+
+Basado en teselas (tiles) pre-generadas. Extremadamente rápido para navegación web.
+
+# Práctica: Conexión y Navegación - Conexión a servicios web
+
+Se realizó la conexión a servicios WMS, WFS y WCS utilizando los software QGIS y ArcGIS Pro mediante las opciones de agregar capa desde servicios web.
+
+Estos servicios permiten el acceso remoto a datos geográficos, facilitando la visualización y análisis sin necesidad de descargar los datos completos.
+
+La siguiente tabla presenta los servicios y archivos utilizados durante el desarrollo del taller.
+
+::: {.scrollable}
++---------+-----------+--------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+| \#      | Tipo      | Nombre                                                                                                                                     | Descripción                                                                                                                                                                                                                                                                                  | URL / Ruta                                                                                                                                                               | Sistema de Coordenadas                                                                                                                                  |
++=========+===========+============================================================================================================================================+==============================================================================================================================================================================================================================================================================================+==========================================================================================================================================================================+=========================================================================================================================================================+
+| 1       | WMS       | -   [Zonificacion_manglares_Guapi](https://gis.invemar.org.co/arcgis/rest/services/Manglares/1_TM_Manglares_Colombia/MapServer/31)         | No data                                                                                                                                                                                                                                                                                      | http://gis.invemar.org.co/arcgis/rest/services                                                                                                                           | -   Referencia espacial: 4326                                                                                                                           |
+|         |           |                                                                                                                                            |                                                                                                                                                                                                                                                                                              |                                                                                                                                                                          |                                                                                                                                                         |
+|         |           | -   [Manglares Pacifico Landsat 2000-2002](https://gis.invemar.org.co/arcgis/rest/services/Manglares/1_TM_Manglares_Colombia/MapServer/33) |                                                                                                                                                                                                                                                                                              |                                                                                                                                                                          |                                                                                                                                                         |
+|         |           |                                                                                                                                            |                                                                                                                                                                                                                                                                                              |                                                                                                                                                                          |                                                                                                                                                         |
+|         |           | -   [Manglares Caribe Landsat 2000-2002](https://gis.invemar.org.co/arcgis/rest/services/Manglares/1_TM_Manglares_Colombia/MapServer/34)   |                                                                                                                                                                                                                                                                                              |                                                                                                                                                                          |                                                                                                                                                         |
++---------+-----------+--------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 2       | WFS       | -   Registro Especies                                                                                                                      | Contiene la información de diferentes especies vistas en el Valle del Cauca                                                                                                                                                                                                                  | <https://www.icde.gov.co/geoservicio>                                                                                                                                    | -   Referencia espacial: 9377                                                                                                                           |
++---------+-----------+--------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 3       | WCS       | -   Ortoimagen. Departamento de Boyacá. Municipio de Cerinza. Resolución 50 cm. Año 2016                                                   | La ortoimagen del municipio Cerinza (Boyacá), elaborado por el Instituto Geográfico Agustín Codazzi (IGAC), es un producto compuesto de imágenes ortorectificadas en el cual se han efectuado procesos de balance radiométrico y edición de líneas de costura para garantizar su continuidad | <https://www.colombiaenmapas.gov.co/?e=-91.07168086249395,-9.969547696367009,-57.409571487502916,19.93137592754151,4686&b=igac&u=0&t=2303&servicio=522>                  | -   MAGNA-SIRGAS 2018 Origen-Nacional                                                                                                                   |
++---------+-----------+--------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 4       | Shapefile | -   Base de datos vectorial básica. Colombia. Escala 1:500.000. Año 2014                                                                   | Contiene información sobre entidades territoriales, transporte terrestre y fluvial, hidrografía, relieve, orografía, construcciones.                                                                                                                                                         | [Cartografia_basica](https://www.colombiaenmapas.gov.co/?e=-91.07859485351392,-9.997627398067749,-57.41648547852286,19.90457000701801,4686&b=igac&u=0&t=23&servicio=204) | -   Coordenadas geograficas: Referidas al Datum Magna Sirgas Elipsoide: GRS80;Nombre del dátum horizontal: MAGNA – SIRGAS; Nombre del elipsoide: GRS 80 |
++---------+-----------+--------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 5       | GeoTIFF   | -   Imagen satelital Sentinel-2 descargada en formato GeoTIFF desde la plataforma Open Access Hub de Copernicus                            | Contiene clasificación de cobertura del área de ecorregión de la Ciénaga de Zapatosa en el Deparmento del Cesar, Colombia                                                                                                                                                                    | <https://dataspace.copernicus.eu/>                                                                                                                                       | -   EPSG:4326 - WGS 84                                                                                                                                  |
++---------+-----------+--------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+:::
+
+## Uso de datos locales
+
+Se cargaron archivos en formato:
+
+-   Shapefile (.shp)
+-   GeoTIFF (.tif)
+
+Estos formatos permiten el análisis espacial completo y edición directa.
+
+------------------------------------------------------------------------
+
+# Productos Cartográficos
+
+## Mapa generado en ArcGIS Pro - WMS INVEMAR
+
+El siguiente mapa fue elaborado en ArcGIS Pro utilizando servicios web geográficos (WMS Web Map Service).
+
+![El mapa presenta la distribución espacial de los manglares en Colombia a partir de un servicio Web Map Service (WMS) proporcionado por INVEMAR. Este tipo de servicio web geográfico permite visualizar información cartográfica almacenada en un servidor remoto, la cual puede ser integrada y consultada en diferentes plataformas de Sistemas de Información Geográfica (SIG).](figuras/figura1.png){fig-align="center" width="80%"}
+
+A través de este servicio se representa la ubicación de los manglares en las costas del Pacífico y el Caribe colombiano, generados a partir de imágenes Landsat del periodo 2000–2002. Los manglares del Pacífico se muestran en un tono verde claro, mientras que los del Caribe aparecen en un verde más oscuro.
+
+El mapa también incluye un recuadro de detalle correspondiente a la zonificación de manglares en el municipio de Guapi, donde se identifican diferentes tipos de cobertura como bosque de guandal, bosque de manglar, zonas de manglar con cultivos y áreas de cultivos.
+
+***Al tratarse de un servicio WMS, la información se presenta únicamente en formato de visualización cartográfica (imagen), por lo que no permite editar, descargar ni modificar los datos originales, sino únicamente consultarlos y visualizarlos dentro del SIG.***
+
+La información se encuentra referenciada en el sistema de coordenadas GCS WGS 1984.
+
+***Fuente:** WMS – INVEMAR\
+*
+
+## Mapa generado en ArcGIS Pro - WFS CVC
+
+El siguiente mapa fue elaborado en ArcGIS Pro utilizando servicios web geográficos (WFS Feature Service).
+
+![El mapa presenta la distribución espacial de registros de diferentes especies en el departamento del Valle del Cauca, utilizando un servicio Web Feature Service (WFS) proporcionado por la Corporación Autónoma Regional del Valle del Cauca (CVC). A diferencia de los servicios WMS, el WFS permite acceder directamente a los datos geográficos en formato vectorial, lo que posibilita su descarga, consulta, análisis y edición dentro de un Sistema de Información Geográfica (SIG).](figuras/figura2.png){fig-align="center" width="80%"}
+
+A partir de este servicio se obtuvieron registros puntuales de especies, los cuales representan las ubicaciones geográficas donde han sido reportadas o registradas diferentes especies en la región. Estos puntos fueron integrados en el SIG y posteriormente utilizados para generar un análisis de densidad espacial mediante un mapa de calor, con el fin de identificar las zonas con mayor concentración de registros.
+
+La información se encuentra referenciada en el sistema de coordenadas GCS MAGNA, correspondiente al datum oficial utilizado en Colombia. ***El uso del servicio WFS permitió acceder y manipular directamente los datos vectoriales, lo que facilitó su procesamiento para el análisis espacial y la generación de la representación de densidad.***
+
+**Fuente:** WFS – Corporación Autónoma Regional del Valle del Cauca (CVC)\
+
+## Mapa generado en ArcGIS Pro - WFS Subdirección de Agrología (IGAC)
+
+El siguiente mapa fue elaborado en ArcGIS Pro utilizando servicios web geográficos (WFS Feature Service).
+
+![El mapa presenta la capacidad de uso de las tierras del departamento del Cesar, a partir de información obtenida mediante un servicio Web Feature Service (WFS) proporcionado por la Subdirección de Agrología del Instituto Geográfico Agustín Codazzi (IGAC). Este tipo de servicio permite acceder directamente a datos geográficos en formato vectorial, lo que posibilita su descarga, consulta, edición y análisis dentro de un Sistema de Información Geográfica (SIG).](figuras/figura3.png){fig-align="center" width="80%"}
+
+A través del servicio WFS se obtuvieron **polígonos que representan las diferentes unidades de capacidad de uso del suelo (UCU)** en el departamento del Cesar. Estos polígonos contienen información temática relacionada con las **características agrológicas del suelo**, como sus limitaciones, aptitud productiva y potencial de uso para actividades agrícolas, pecuarias o forestales.
+
+***Debido a que se trata de un servicio WFS, los datos vectoriales pueden ser manipulados y analizados dentro del SIG, lo que permitió modificar y personalizar la simbología de la capa para mejorar su interpretación cartográfica. En este caso, se aplicó una clasificación y representación visual basada en diferentes tonalidades de verde, facilitando la diferenciación entre las distintas unidades de capacidad de uso del suelo***.
+
+La información se encuentra referenciada en el sistema de referencia espacial MAGNA-SIRGAS (EPSG: 9377), utilizado oficialmente en Colombia.
+
+**Fuente:** WFS – Subdirección de Agrología, IGAC
+
+## Mapa generado en QGIS - GeoTIFF
+
+El siguiente mapa fue elaborado en ArcGIS Pro:
+
+![El mapa presenta una clasificación de coberturas en el área de la Ciénaga de Zapatosa, ubicada en el departamento del Cesar, a partir de una imagen satelital Sentinel-2 descargada en formato GeoTIFF desde la plataforma Open Access Hub de Copernicus. Este formato corresponde a un archivo raster georreferenciado, el cual puede ser almacenado y procesado localmente dentro de un Sistema de Información Geográfica (SIG).](figuras/figura4.png){fig-align="center" width="80%"}
+
+A diferencia de los servicios web geográficos como WMS o WFS, en este caso los datos fueron descargados y almacenados localmente, lo que permite acceder directamente a la información raster para su análisis, procesamiento y edición dentro del software SIG. El formato GeoTIFF conserva la información espacial del raster, permitiendo realizar operaciones como clasificación, análisis espectral y generación de nuevos productos cartográficos.
+
+Debido a que se trata de un archivo raster local, la información puede ser editada, reclasificada y reprocesada dentro del SIG, lo que facilita la generación de análisis espaciales más detallados. Sin embargo, el acceso a estos datos requiere descargar previamente las imágenes satelitales desde el repositorio de Copernicus, ya que no se accede directamente a través de un servicio web.
+
+**Fuente:** Imagen Sentinel-2 – Copernicus Open Access Hub\
+
+## Edición de geometrías
+
+Los formatos que permiten la edición directa de geometrías son:
+
+-   Shapefile
+-   GeoPackage
+-   WFS (dependiendo de permisos)
+
+El servicio WMS no permite edición, ya que solo transmite imágenes.
+
+------------------------------------------------------------------------
+
+## Acceso a tabla de atributos
+
+Permiten acceso a tabla de atributos:
+
+-   Shapefile
+-   WFS
+-   GeoPackage
+
+## Cambio de simbología
+
+Fue posible cambiar la simbología en:
+
+-   Shapefile
+-   GeoTIFF
+-   WFS
+
+No fue posible cambiar la simbología en:
+
+-   WMS (solo imagen)
+
+Esto se debe a que el WMS no proporciona acceso a los datos originales.
+
+## Ventajas del WFS sobre Shapefile
+
+El servicio WFS presenta ventajas importantes frente al uso de Shapefile en proyectos a largo plazo:
+
+-   Permite acceso a datos actualizados en tiempo real
+-   Evita duplicación de información
+-   Permite conexión directa a servidores oficiales
+-   Mejora la interoperabilidad
+
+En contraste, el Shapefile es una copia estática que no se actualiza automáticamente.
+
+## Qué permite hacer un WCS
+
+A diferencia de otros servicios web, un WCS permite descargar directamente coberturas raster, por ejemplo:
+
+-   imágenes satelitales
+
+-   modelos digitales de elevación (DEM)
+
+-   mapas de temperatura o precipitación
+
+-   índices de vegetación
+
+    Esto permite hacer análisis cuantitativos.
